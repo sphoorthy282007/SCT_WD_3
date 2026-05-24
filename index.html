@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>
+    QuizVerse | SkillCraft
+  </title>
+
+  <!-- GOOGLE FONT -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    :root{
+
+      --bg:#081120;
+      --card:#1c2436;
+      --text:white;
+      --sub:#cbd5e1;
+      --primary:#38bdf8;
+
+    }
+
+    body{
+
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      transition:0.4s;
+
+    }
+
+    body.light-theme{
+
+      --bg:#eef3ff;
+      --card:white;
+      --text:#111827;
+      --sub:#4b5563;
+      --primary:#2563eb;
+
+    }
+
+    /* ================= BACKGROUND ================= */
+
+    .background{
+
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      overflow:hidden;
+      z-index:-2;
+
+      background:
+      linear-gradient(135deg,#081120,#0f172a,#111827);
+
+    }
+
+    .blob{
+
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      animation:float 10s infinite linear;
+
+    }
+
+    .blob1{
+
+      width:350px;
+      height:350px;
+      background:rgba(168,85,247,0.2);
+      top:-100px;
+      left:-100px;
+
+    }
+
+    .blob2{
+
+      width:300px;
+      height:300px;
+      background:rgba(56,189,248,0.2);
+      bottom:-100px;
+      right:-100px;
+
+    }
+
+    .blob3{
+
+      width:220px;
+      height:220px;
+      background:rgba(236,72,153,0.15);
+      top:45%;
+      left:40%;
+
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px) rotate(0deg);
+      }
+
+      50%{
+        transform:translateY(-25px) rotate(180deg);
+      }
+
+      100%{
+        transform:translateY(0px) rotate(360deg);
+      }
+
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+
+      width:100%;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(12px);
+
+    }
+
+    .skillcraft{
+
+      font-size:38px;
+      font-weight:800;
+      color:white;
+
+    }
+
+    .skillcraft span{
+
+      color:#38bdf8;
+
+    }
+
+    .logo{
+
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+
+      font-size:38px;
+      font-weight:800;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+    }
+
+    .nav-right{
+
+      display:flex;
+      align-items:center;
+      gap:15px;
+
+    }
+
+    .nav-btn{
+
+      padding:12px 25px;
+      border:none;
+      border-radius:16px;
+      cursor:pointer;
+      font-weight:600;
+      color:white;
+
+      transition:0.3s;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    .nav-btn:hover{
+
+      transform:translateY(-3px);
+
+    }
+
+    .theme-btn{
+
+      padding:12px 18px;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      color:white;
+      background:#111827;
+
+    }
+
+    .profile{
+
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      font-weight:700;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+
+      width:90%;
+      max-width:1400px;
+      margin:70px auto;
+
+      display:grid;
+      grid-template-columns:
+      repeat(auto-fit,minmax(350px,1fr));
+
+      gap:50px;
+      align-items:center;
+
+    }
+
+    .hero-left h1{
+
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:25px;
+
+    }
+
+    .hero-left span{
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+    }
+
+    .hero-left p{
+
+      color:var(--sub);
+      line-height:1.8;
+      font-size:20px;
+      margin-bottom:35px;
+
+    }
+
+    .hero-buttons{
+
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+
+    }
+
+    .hero-btn{
+
+      padding:18px 35px;
+      border:none;
+      border-radius:20px;
+      cursor:pointer;
+      font-weight:600;
+      color:white;
+      font-size:18px;
+
+      transition:0.3s;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    .hero-btn.secondary{
+
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+
+    }
+
+    .hero-btn:hover{
+
+      transform:translateY(-5px);
+
+    }
+
+    /* ================= PREMIUM CARD ================= */
+
+    .premium-card{
+
+      background:rgba(255,255,255,0.06);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      border-radius:35px;
+      padding:40px;
+
+      backdrop-filter:blur(12px);
+
+    }
+
+    .premium-card h2{
+
+      margin-bottom:30px;
+      font-size:40px;
+
+    }
+
+    .feature{
+
+      display:flex;
+      align-items:center;
+      gap:20px;
+
+      background:rgba(255,255,255,0.05);
+
+      padding:25px;
+      border-radius:20px;
+      margin-bottom:20px;
+
+    }
+
+    .feature-icon{
+
+      font-size:40px;
+
+    }
+
+    .feature h3{
+
+      font-size:24px;
+      margin-bottom:5px;
+
+    }
+
+    .feature p{
+
+      color:var(--sub);
+
+    }
+
+    /* ================= SECTION TITLE ================= */
+
+    .section-title{
+
+      text-align:center;
+      font-size:52px;
+      margin:90px 0 45px;
+
+    }
+
+    .section-title span{
+
+      color:var(--primary);
+
+    }
+
+    /* ================= CATEGORY ================= */
+
+    .categories{
+
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:30px;
+
+    }
+
+    .card{
+
+      background:var(--card);
+
+      border-radius:30px;
+      padding:45px 25px;
+
+      text-align:center;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+      cursor:pointer;
+
+    }
+
+    .card:hover{
+
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+
+    }
+
+    .icon{
+
+      font-size:55px;
+      margin-bottom:20px;
+
+    }
+
+    .card h3{
+
+      font-size:34px;
+      margin-bottom:15px;
+
+    }
+
+    .card p{
+
+      color:var(--sub);
+      line-height:1.8;
+
+    }
+
+    /* ================= QUIZ BOX ================= */
+
+    .quiz-box{
+
+      width:90%;
+      max-width:1100px;
+
+      margin:70px auto;
+
+      padding:45px;
+
+      border-radius:35px;
+
+      background:var(--card);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .quiz-top{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:30px;
+
+      flex-wrap:wrap;
+      gap:20px;
+
+    }
+
+    .difficulty{
+
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+
+    }
+
+    .difficulty button{
+
+      padding:12px 20px;
+      border:none;
+      border-radius:14px;
+
+      cursor:pointer;
+      color:white;
+
+      background:#374151;
+
+    }
+
+    .difficulty button.active{
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    .timer{
+
+      padding:12px 22px;
+      border-radius:50px;
+
+      background:
+      linear-gradient(45deg,#ef4444,#f97316);
+
+    }
+
+    .progress{
+
+      width:100%;
+      height:12px;
+
+      background:#374151;
+
+      border-radius:50px;
+
+      overflow:hidden;
+
+      margin-bottom:35px;
+
+    }
+
+    .progress-bar{
+
+      width:0%;
+      height:100%;
+
+      border-radius:50px;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    .question{
+
+      font-size:34px;
+      margin-bottom:30px;
+      line-height:1.5;
+
+    }
+
+    .options{
+
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+
+    }
+
+    .option-btn{
+
+      padding:20px;
+
+      border:none;
+      border-radius:18px;
+
+      cursor:pointer;
+
+      color:var(--text);
+
+      background:#374151;
+
+      text-align:left;
+
+      transition:0.3s;
+
+      font-size:16px;
+
+    }
+
+    .option-btn:hover{
+
+      transform:translateX(5px);
+
+    }
+
+    .correct{
+
+      background:#22c55e !important;
+
+    }
+
+    .wrong{
+
+      background:#ef4444 !important;
+
+    }
+
+    .quiz-actions{
+
+      display:flex;
+      justify-content:space-between;
+
+      margin-top:35px;
+
+      flex-wrap:wrap;
+      gap:15px;
+
+    }
+
+    .action-btn{
+
+      padding:16px 28px;
+
+      border:none;
+      border-radius:18px;
+
+      cursor:pointer;
+
+      color:white;
+      font-weight:600;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    /* ================= SMART ANALYSIS ================= */
+
+    .analysis-container{
+
+      width:90%;
+      max-width:1000px;
+      margin:70px auto;
+
+    }
+
+    .analysis-card{
+
+      background:var(--card);
+
+      padding:40px;
+
+      border-radius:35px;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .analysis-card h3{
+
+      text-align:center;
+
+      margin-bottom:35px;
+
+      font-size:35px;
+
+    }
+
+    .bar-group{
+
+      margin-bottom:30px;
+
+    }
+
+    .bar-group p{
+
+      margin-bottom:10px;
+
+      font-size:18px;
+
+    }
+
+    .bar{
+
+      width:100%;
+
+      height:35px;
+
+      background:#374151;
+
+      border-radius:50px;
+
+      overflow:hidden;
+
+    }
+
+    .fill{
+
+      height:100%;
+
+      display:flex;
+
+      align-items:center;
+
+      justify-content:flex-end;
+
+      padding-right:15px;
+
+      color:white;
+
+      font-weight:600;
+
+      border-radius:50px;
+
+    }
+
+    .programming-fill{
+
+      width:90%;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    .movies-fill{
+
+      width:70%;
+
+      background:
+      linear-gradient(45deg,#ec4899,#f97316);
+
+    }
+
+    .sports-fill{
+
+      width:80%;
+
+      background:
+      linear-gradient(45deg,#22c55e,#06b6d4);
+
+    }
+
+    .gk-fill{
+
+      width:60%;
+
+      background:
+      linear-gradient(45deg,#facc15,#f97316);
+
+    }
+
+    /* ================= LEADERBOARD ================= */
+
+    .leaderboard{
+
+      width:90%;
+      max-width:1200px;
+      margin:70px auto;
+
+    }
+
+    table{
+
+      width:100%;
+      border-collapse:collapse;
+
+      overflow:hidden;
+
+      border-radius:25px;
+
+      background:var(--card);
+
+    }
+
+    th{
+
+      padding:20px;
+      background:#433878;
+
+    }
+
+    td{
+
+      padding:20px;
+      text-align:center;
+
+      border-bottom:
+      1px solid rgba(255,255,255,0.08);
+
+    }
+
+    /* ================= FEEDBACK ================= */
+
+    .feedback{
+
+      width:90%;
+      max-width:1000px;
+
+      margin:70px auto;
+
+      background:var(--card);
+
+      border-radius:35px;
+
+      padding:40px;
+
+      text-align:center;
+
+    }
+
+    .feedback-buttons{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:20px;
+
+      flex-wrap:wrap;
+
+      margin:30px 0;
+
+    }
+
+    .feedback-btn{
+
+      padding:14px 25px;
+
+      border:none;
+
+      border-radius:15px;
+
+      cursor:pointer;
+
+      color:white;
+
+      background:#374151;
+
+      transition:0.3s;
+
+    }
+
+    .feedback-btn.selected{
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+      transform:scale(1.05);
+
+    }
+
+    textarea{
+
+      width:100%;
+
+      height:160px;
+
+      border:none;
+
+      outline:none;
+
+      resize:none;
+
+      border-radius:20px;
+
+      background:#374151;
+
+      color:white;
+
+      padding:20px;
+
+      font-size:16px;
+
+    }
+
+    .submit-btn{
+
+      margin-top:25px;
+
+      padding:16px 35px;
+
+      border:none;
+
+      border-radius:18px;
+
+      cursor:pointer;
+
+      color:white;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    /* ================= MODAL ================= */
+
+    .modal{
+
+      position:fixed;
+      inset:0;
+
+      background:rgba(0,0,0,0.7);
+
+      display:none;
+
+      justify-content:center;
+      align-items:center;
+
+      z-index:9999;
+
+    }
+
+    .modal-box{
+
+      width:90%;
+      max-width:420px;
+
+      background:#111827;
+
+      border-radius:30px;
+
+      padding:40px;
+
+    }
+
+    .modal-box h2{
+
+      margin-bottom:20px;
+
+    }
+
+    .modal-box input{
+
+      width:100%;
+      padding:15px;
+
+      margin-bottom:15px;
+
+      border:none;
+      border-radius:15px;
+
+      background:#1f2937;
+
+      color:white;
+
+    }
+
+    .modal-box button{
+
+      width:100%;
+      padding:15px;
+
+      border:none;
+      border-radius:15px;
+
+      cursor:pointer;
+      color:white;
+
+      background:
+      linear-gradient(45deg,#8b5cf6,#06b6d4);
+
+    }
+
+    footer{
+
+      text-align:center;
+      padding:40px;
+      color:var(--sub);
+
+    }
+
+    @media(max-width:768px){
+
+      .hero-left h1{
+        font-size:52px;
+      }
+
+      .section-title{
+        font-size:38px;
+      }
+
+      .question{
+        font-size:25px;
+      }
+
+      nav{
+        padding:20px;
+      }
+
+      .logo{
+        position:static;
+        transform:none;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+
+  <div class="background">
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="skillcraft">
+      Skill<span>Craft</span>
+    </div>
+
+    <div class="logo">
+      QuizVerse
+    </div>
+
+    <div class="nav-right">
+
+      <button class="theme-btn"
+        onclick="toggleTheme()">
+        🌙 Theme
+      </button>
+
+      <button class="nav-btn"
+        onclick="openModal()">
+        Login
+      </button>
+
+      <button class="nav-btn"
+        onclick="openModal()">
+        Sign Up
+      </button>
+
+      <div class="profile"
+        id="profileCircle">
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>
+
+        Challenge Your
+        <span>Brain</span>
+        With Fun Quizzes
+
+      </h1>
+
+      <p>
+
+        Test your knowledge with exciting quizzes,
+        track your progress and compete with friends
+        in a stunning modern interface.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="hero-btn"
+          onclick="scrollToQuiz()">
+
+          Start Quiz
+
+        </button>
+
+        <button class="hero-btn secondary"
+          onclick="scrollToLeaderboard()">
+
+          View Leaderboard
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="premium-card">
+
+      <h2>
+        🔥 Premium Features
+      </h2>
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          ⏳
+        </div>
+
+        <div>
+
+          <h3>
+            Timer Challenge
+          </h3>
+
+          <p>
+            Answer before time ends.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          🏆
+        </div>
+
+        <div>
+
+          <h3>
+            Leaderboard
+          </h3>
+
+          <p>
+            Compete with top players.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          📊
+        </div>
+
+        <div>
+
+          <h3>
+            Smart Analytics
+          </h3>
+
+          <p>
+            Track strengths & weaknesses.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ CATEGORY -->
+
+  <h2 class="section-title">
+
+    🎯 Quiz <span>Categories</span>
+
+  </h2>
+
+  <div class="categories">
+
+    <div class="card"
+      onclick="loadCategory('programming')">
+
+      <div class="icon">💻</div>
+
+      <h3>Programming</h3>
+
+      <p>
+        HTML, CSS, JavaScript and more.
+      </p>
+
+    </div>
+
+    <div class="card"
+      onclick="loadCategory('movies')">
+
+      <div class="icon">🎬</div>
+
+      <h3>Movies</h3>
+
+      <p>
+        Test your cinema knowledge.
+      </p>
+
+    </div>
+
+    <div class="card"
+      onclick="loadCategory('sports')">
+
+      <div class="icon">⚽</div>
+
+      <h3>Sports</h3>
+
+      <p>
+        Cricket, Football and more.
+      </p>
+
+    </div>
+
+    <div class="card"
+      onclick="loadCategory('gk')">
+
+      <div class="icon">🧠</div>
+
+      <h3>GK Quiz</h3>
+
+      <p>
+        Challenge your general knowledge.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- QUIZ BOX -->
+
+  <div class="quiz-box">
+
+    <div class="quiz-top">
+
+      <div class="difficulty">
+
+        <button class="active"
+          onclick="setDifficulty('Easy',this)">
+          Easy
+        </button>
+
+        <button
+          onclick="setDifficulty('Medium',this)">
+          Medium
+        </button>
+
+        <button
+          onclick="setDifficulty('Tough',this)">
+          Tough
+        </button>
+
+      </div>
+
+      <div class="timer"
+        id="timer">
+
+        ⏱ 15 sec
+
+      </div>
+
+    </div>
+
+    <h3 style="margin-bottom:20px;">
+
+      Current Level :
+      <span id="difficultyText">
+        Easy
+      </span>
+
+    </h3>
+
+    <div class="progress">
+
+      <div class="progress-bar"
+        id="progressBar">
+      </div>
+
+    </div>
+
+    <div class="question"
+      id="question">
+    </div>
+
+    <div class="options"
+      id="options">
+    </div>
+
+    <div class="quiz-actions">
+
+      <button class="action-btn"
+        onclick="prevQuestion()">
+
+        Previous
+
+      </button>
+
+      <button class="action-btn"
+        onclick="nextQuestion()">
+
+        Next Question
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SMART ANALYSIS -->
+
+  <h2 class="section-title">
+
+    📊 Smart <span>Analysis</span>
+
+  </h2>
+
+  <div class="analysis-container">
+
+    <div class="analysis-card">
+
+      <h3>Quiz Performance</h3>
+
+      <div class="bar-group">
+
+        <p>Programming</p>
+
+        <div class="bar">
+
+          <div class="fill programming-fill">
+            90%
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="bar-group">
+
+        <p>Movies</p>
+
+        <div class="bar">
+
+          <div class="fill movies-fill">
+            70%
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="bar-group">
+
+        <p>Sports</p>
+
+        <div class="bar">
+
+          <div class="fill sports-fill">
+            80%
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="bar-group">
+
+        <p>GK</p>
+
+        <div class="bar">
+
+          <div class="fill gk-fill">
+            60%
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LEADERBOARD -->
+
+  <h2 class="section-title">
+
+    🏅 <span>Leaderboard</span>
+
+  </h2>
+
+  <div class="leaderboard">
+
+    <table>
+
+      <tr>
+
+        <th>Rank</th>
+        <th>Name</th>
+        <th>Score</th>
+        <th>Badge</th>
+
+      </tr>
+
+      <tr>
+
+        <td>1</td>
+        <td>Sphoorthy</td>
+        <td>980</td>
+        <td>🔥 Quiz Master</td>
+
+      </tr>
+
+      <tr>
+
+        <td>2</td>
+        <td>Rahul</td>
+        <td>920</td>
+        <td>⚡ Fast Thinker</td>
+
+      </tr>
+
+      <tr>
+
+        <td>3</td>
+        <td>Anjali</td>
+        <td>870</td>
+        <td>🏆 Genius</td>
+
+      </tr>
+
+    </table>
+
+  </div>
+
+  <!-- FEEDBACK -->
+
+  <div class="feedback">
+
+    <h2 class="section-title">
+
+      💬 Quiz <span>Feedback</span>
+
+    </h2>
+
+    <p style="color:var(--sub);">
+
+      Tell us how the quiz experience felt.
+
+    </p>
+
+    <div class="feedback-buttons">
+
+      <button class="feedback-btn">
+        😊 Easy
+      </button>
+
+      <button class="feedback-btn">
+        🙂 Medium
+      </button>
+
+      <button class="feedback-btn">
+        🤔 Tough
+      </button>
+
+      <button class="feedback-btn">
+        🔥 Challenging
+      </button>
+
+    </div>
+
+    <textarea
+      placeholder="Write your feedback here...">
+    </textarea>
+
+    <button class="submit-btn"
+      onclick="submitFeedback()">
+
+      Submit Feedback
+
+    </button>
+
+  </div>
+
+  <!-- LOGIN MODAL -->
+
+  <div class="modal"
+    id="modal">
+
+    <div class="modal-box">
+
+      <h2>
+        Login / Sign Up
+      </h2>
+
+      <input type="text"
+        id="username"
+        placeholder="Enter Username">
+
+      <input type="password"
+        placeholder="Enter Password">
+
+      <button
+        onclick="handleAuth()">
+
+        Continue
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 QuizVerse |
+    Designed with Modern Glassmorphism UI ✨
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // ================= QUIZ DATA =================
+
+    const quizCategories = {
+
+      programming:[
+
+        {
+          question:"Which keyword declares variable in JavaScript?",
+          options:["int","let","string","include"],
+          answer:"let"
+        },
+
+        {
+          question:"Which HTML tag inserts image?",
+          options:["<img>","<src>","<image>","<picture>"],
+          answer:"<img>"
+        },
+
+        {
+          question:"Which CSS property changes text color?",
+          options:["font-color","text-color","color","background"],
+          answer:"color"
+        }
+
+      ],
+
+      movies:[
+
+        {
+          question:"Who played Iron Man?",
+          options:["Chris Evans","Robert Downey Jr.","Tom Holland","Chris Hemsworth"],
+          answer:"Robert Downey Jr."
+        },
+
+        {
+          question:"Who directed Avatar?",
+          options:["James Cameron","Nolan","Spielberg","Russo Brothers"],
+          answer:"James Cameron"
+        }
+
+      ],
+
+      sports:[
+
+        {
+          question:"Players in football team?",
+          options:["9","10","11","12"],
+          answer:"11"
+        },
+
+        {
+          question:"Which country won 2011 Cricket World Cup?",
+          options:["India","Australia","England","Pakistan"],
+          answer:"India"
+        }
+
+      ],
+
+      gk:[
+
+        {
+          question:"Capital of India?",
+          options:["Delhi","Mumbai","Hyderabad","Chennai"],
+          answer:"Delhi"
+        },
+
+        {
+          question:"Largest planet in solar system?",
+          options:["Earth","Mars","Jupiter","Venus"],
+          answer:"Jupiter"
+        }
+
+      ]
+
+    };
+
+    let currentCategory = "programming";
+
+    let quizData =
+    quizCategories[currentCategory];
+
+    let currentQuestion = 0;
+
+    const question =
+    document.getElementById("question");
+
+    const options =
+    document.getElementById("options");
+
+    const progressBar =
+    document.getElementById("progressBar");
+
+    // ================= LOAD QUESTION =================
+
+    function loadQuestion(){
+
+      const q =
+      quizData[currentQuestion];
+
+      question.innerText =
+      q.question;
+
+      options.innerHTML = "";
+
+      q.options.forEach(option => {
+
+        const btn =
+        document.createElement("button");
+
+        btn.classList.add("option-btn");
+
+        btn.innerText = option;
+
+        btn.onclick =
+        () => selectAnswer(btn,q.answer);
+
+        options.appendChild(btn);
+
+      });
+
+      progressBar.style.width =
+      ((currentQuestion + 1)
+      / quizData.length) * 100 + "%";
+
+    }
+
+    // ================= ANSWER =================
+
+    function selectAnswer(button,answer){
+
+      const buttons =
+      document.querySelectorAll(".option-btn");
+
+      buttons.forEach(btn =>
+      btn.disabled = true);
+
+      if(button.innerText === answer){
+
+        button.classList.add("correct");
+
+      }
+
+      else{
+
+        button.classList.add("wrong");
+
+      }
+
+    }
+
+    // ================= NEXT =================
+
+    function nextQuestion(){
+
+      if(currentQuestion <
+      quizData.length - 1){
+
+        currentQuestion++;
+
+        loadQuestion();
+
+      }
+
+      else{
+
+        alert("Quiz Completed 🎉");
+
+      }
+
+    }
+
+    // ================= PREVIOUS =================
+
+    function prevQuestion(){
+
+      if(currentQuestion > 0){
+
+        currentQuestion--;
+
+        loadQuestion();
+
+      }
+
+    }
+
+    // ================= CATEGORY =================
+
+    function loadCategory(category){
+
+      currentCategory = category;
+
+      quizData =
+      quizCategories[category];
+
+      currentQuestion = 0;
+
+      loadQuestion();
+
+    }
+
+    // ================= DIFFICULTY =================
+
+    function setDifficulty(level,btn){
+
+      document.getElementById("difficultyText")
+      .innerText = level;
+
+      document.querySelectorAll(".difficulty button")
+      .forEach(b => b.classList.remove("active"));
+
+      btn.classList.add("active");
+
+    }
+
+    // ================= THEME =================
+
+    function toggleTheme(){
+
+      document.body.classList.toggle("light-theme");
+
+    }
+
+    // ================= START QUIZ =================
+
+    function scrollToQuiz(){
+
+      document.querySelector(".quiz-box")
+      .scrollIntoView({
+
+        behavior:"smooth"
+
+      });
+
+    }
+
+    // ================= LEADERBOARD =================
+
+    function scrollToLeaderboard(){
+
+      document.querySelector(".leaderboard")
+      .scrollIntoView({
+
+        behavior:"smooth"
+
+      });
+
+    }
+
+    // ================= LOGIN =================
+
+    const modal =
+    document.getElementById("modal");
+
+    const profileCircle =
+    document.getElementById("profileCircle");
+
+    function openModal(){
+
+      modal.style.display = "flex";
+
+    }
+
+    function handleAuth(){
+
+      const username =
+      document.getElementById("username").value;
+
+      if(username.trim() === ""){
+
+        alert("Enter Username");
+
+        return;
+
+      }
+
+      profileCircle.style.display = "flex";
+
+      profileCircle.innerText =
+      username.charAt(0).toUpperCase();
+
+      modal.style.display = "none";
+
+      document.querySelectorAll(".nav-btn")
+      .forEach(btn =>
+      btn.style.display = "none");
+
+      alert("Successfully Logged In 🎉");
+
+    }
+
+    window.onclick = function(e){
+
+      if(e.target == modal){
+
+        modal.style.display = "none";
+
+      }
+
+    }
+
+    // ================= FEEDBACK =================
+
+    const feedbackBtns =
+    document.querySelectorAll(".feedback-btn");
+
+    feedbackBtns.forEach(btn => {
+
+      btn.addEventListener("click",() => {
+
+        feedbackBtns.forEach(b =>
+        b.classList.remove("selected"));
+
+        btn.classList.add("selected");
+
+      });
+
+    });
+
+    function submitFeedback(){
+
+      const selected =
+      document.querySelector(".selected");
+
+      if(!selected){
+
+        alert("Select feedback type");
+
+        return;
+
+      }
+
+      alert("Feedback Submitted ❤️");
+
+    }
+
+    // ================= TIMER =================
+
+    let timeLeft = 15;
+
+    const timer =
+    document.getElementById("timer");
+
+    setInterval(() => {
+
+      if(timeLeft > 0){
+
+        timeLeft--;
+
+      }
+
+      else{
+
+        timeLeft = 15;
+
+      }
+
+      timer.innerHTML =
+      `⏱ ${timeLeft} sec`;
+
+    },1000);
+
+    // INITIAL LOAD
+
+    loadQuestion();
+
+  </script>
+
+</body>
+
+</html>
